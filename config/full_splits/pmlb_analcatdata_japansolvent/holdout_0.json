@@ -1,0 +1,83 @@
+{
+  "dataset_id": "pmlb_analcatdata_japansolvent",
+  "dataset_source": "pmlb",
+  "file_sha256": "9e6a476a10b1f85f3c70805079db4b98f287bbae9e32318fc9d1eb4279bdff68",
+  "fingerprint_method": "sha256_raw_csv_bytes",
+  "indices": {
+    "test": [
+      9,
+      11,
+      16,
+      21,
+      25,
+      26,
+      33,
+      34,
+      37,
+      41,
+      46
+    ],
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      13,
+      14,
+      15,
+      19,
+      20,
+      22,
+      23,
+      24,
+      30,
+      31,
+      32,
+      35,
+      36,
+      38,
+      39,
+      42,
+      43,
+      44,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "validation": [
+      0,
+      5,
+      7,
+      10,
+      17,
+      18,
+      27,
+      28,
+      29,
+      40,
+      45
+    ]
+  },
+  "n_rows": 52,
+  "protocol": {
+    "random_seed": 42,
+    "test_fraction": 0.2,
+    "validation_fraction": 0.2
+  },
+  "protocol_hash": "d34dedae75071b7a2a869f0cd5333cd4560dc380d0f0d101b171bff675a5b8cf",
+  "row_positions": {
+    "base": 0,
+    "kind": "positional",
+    "order": "raw_csv_data_rows_after_header_no_filtering"
+  },
+  "schema_version": 2,
+  "second_stage_seed": 43,
+  "seed": 42,
+  "source_fingerprint": "9e6a476a10b1f85f3c70805079db4b98f287bbae9e32318fc9d1eb4279bdff68",
+  "split_id": "holdout_0"
+}

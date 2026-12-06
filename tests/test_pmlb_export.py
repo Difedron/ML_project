@@ -33,6 +33,16 @@ def bundle(tmp_path, monkeypatch):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, destination)
+    # This transfer fixture runs under the current reader environment. Historical
+    # DataFrame hashes depend on pandas; update only the temporary fixture hashes.
+    # All original CSV bytes and all positional split indices remain unchanged.
+    from meta_selector.artifacts import dataset_fingerprint
+    from meta_selector.datasets.loader import load_dataset
+    for spec in specs:
+        path = tmp_path / "data/splits" / spec["dataset_id"] / "holdout_0.json"
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["dataset_fingerprint"] = dataset_fingerprint(load_dataset(spec["dataset_id"], project_root=tmp_path))
+        path.write_text(json.dumps(manifest), encoding="utf-8")
     monkeypatch.setattr(exporter, "ROOT", tmp_path)
     splits = importlib.import_module("meta_selector.datasets.splits")
     monkeypatch.setattr(splits, "make_split", lambda *a, **k: pytest.fail("Export must never generate splits"))

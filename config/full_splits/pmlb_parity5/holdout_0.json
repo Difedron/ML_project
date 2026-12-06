@@ -1,0 +1,63 @@
+{
+  "dataset_id": "pmlb_parity5",
+  "dataset_source": "pmlb",
+  "file_sha256": "b565fa424c20db2931feabe5b98908e41ada6458f134877841e7955523987c15",
+  "fingerprint_method": "sha256_raw_csv_bytes",
+  "indices": {
+    "test": [
+      4,
+      7,
+      8,
+      12,
+      17,
+      26,
+      28
+    ],
+    "train": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      13,
+      14,
+      15,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      29
+    ],
+    "validation": [
+      0,
+      3,
+      6,
+      10,
+      16,
+      30,
+      31
+    ]
+  },
+  "n_rows": 32,
+  "protocol": {
+    "random_seed": 42,
+    "test_fraction": 0.2,
+    "validation_fraction": 0.2
+  },
+  "protocol_hash": "d34dedae75071b7a2a869f0cd5333cd4560dc380d0f0d101b171bff675a5b8cf",
+  "row_positions": {
+    "base": 0,
+    "kind": "positional",
+    "order": "raw_csv_data_rows_after_header_no_filtering"
+  },
+  "schema_version": 2,
+  "second_stage_seed": 43,
+  "seed": 42,
+  "source_fingerprint": "b565fa424c20db2931feabe5b98908e41ada6458f134877841e7955523987c15",
+  "split_id": "holdout_0"
+}

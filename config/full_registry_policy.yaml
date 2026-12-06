@@ -1,0 +1,180 @@
+version: pmlb_full_v1
+metadata_revision: 7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68
+metadata_snapshot_sha256: 97a79d7ad558a8bd09eb76adf330dc314ccd0f781593fcb6c3559ea1617c5811
+target_column: target
+split_id: holdout_0
+split_protocol:
+  random_seed: 42
+  validation_fraction: 0.2
+  test_fraction: 0.2
+inner_folds: 3
+max_dense_cells: 20000000
+model_limits:
+  tabpfn:
+    max_train_rows: 100000
+    max_features: 2000
+    max_classes: 10
+    scope: SDK guards with ignore_pretraining_limits=False; classes cannot be overridden
+    cpu_guard_train_rows: 1000
+  tabicl:
+    native_max_classes: 10
+    max_train_rows: null
+    max_features: null
+    hard_max_classes: null
+    support_many_classes: true
+    kv_cache: false
+    scope: No fixed row/feature guard found in pinned SDK; many-class extension is
+      enabled by current defaults
+recommendations:
+  tabicl: README examples of 50k rows/100 features and 500k with offloading describe
+    scale, not hard limits; memory readiness is not guaranteed by this static audit
+  tabpfn: CPU sample guard is device-specific; accelerated execution follows the existing
+    MPS/CUDA protocol. No guard override, subsampling, class decomposition or wrapper
+    change is introduced.
+package_versions:
+  tabpfn: 9.2.0
+  tabicl: 2.2.0
+  scikit-learn: 1.9.1
+sdk_source_sha256:
+  tabpfn:
+    tabpfn/validation.py: ac70be598f1462795877bf14bf943875ee03255b4f8999e80069dafeb38af55a
+    tabpfn/classifier.py: fd31eca98cccf66c8c8f3669fe69f22e91fc3fb20e57c6a0a107d48c95165478
+    tabpfn/inference_config.py: 9861965d5082b55be5f1182563b7043a4c413783ce87db57a0925fc3ea05cf38
+  tabicl:
+    tabicl/_sklearn/classifier.py: 64f5ef7ef88a920a3f7a5f6e2d9d8dc08769ec343e931f910acc2d9c4eaa5534
+    tabicl/_sklearn/base.py: 7f8f284ca91bf1f5a016179834e508890b3f5368c4a48a7dcb6cb4b83a30051a
+wrapper_sha256:
+  src/meta_selector/candidates/pilot.py: 9fe988df308832c001b2a902e87530656f5db19959aadd467d8fa7648ebe08e4
+  config/candidates/pilot.yaml: d6845d89e5bc4d197864dfe0690e7a116d2958a545b497ba97f2b7fbb0b1a850
+checkpoints:
+  tabpfn:
+    path: checkpoints/tabpfn/tabpfn-v2.6-classifier-v2.6_default.ckpt
+    sha256: 0578fa56f97e11024e31735aaec2c4e7332584b7730242fbaf6c0bbd0299206a
+    integer_metadata:
+      MAX_NUMBER_OF_CLASSES: 10
+      MAX_NUMBER_OF_FEATURES: 2000
+      MAX_NUMBER_OF_SAMPLES: 100000
+  tabicl:
+    path: checkpoints/tabicl/tabicl-classifier-v2-20260212.ckpt
+    sha256: bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0
+    integer_metadata:
+      max_classes: 10
+aliases:
+- alias: chess
+  canonical: kr_vs_kp
+  evidence: docs/PMLB_PILOT_SELECTION.md; exact joint X/y comparison required on every
+    audit
+origin_groups:
+- origin_group: pmlb_kr_vs_kp_chess
+  members:
+  - kr_vs_kp
+  - chess
+  basis: Exact joint row multiset verified; pilot provenance.
+- origin_group: pmlb_mushroom_agaricus_lepiota
+  members:
+  - mushroom
+  - agaricus_lepiota
+  basis: Pilot selection report, same mushroom classification origin with differing
+    encodings/duplicates.
+- origin_group: pmlb_hill_valley
+  members:
+  - Hill_Valley_with_noise
+  - Hill_Valley_without_noise
+  basis: Pilot selection report, noisy and noiseless versions.
+- origin_group: pmlb_waveform
+  members:
+  - waveform_21
+  - waveform_40
+  basis: Pilot selection report, shared waveform generator.
+- origin_group: pmlb_mfeat
+  members:
+  - mfeat_factors
+  - mfeat_fourier
+  - mfeat_karhunen
+  - mfeat_morphological
+  - mfeat_pixel
+  - mfeat_zernike
+  basis: PMLB metadata sources describe feature views of the same multiple-features
+    digit collection.
+- origin_group: pmlb_monk
+  members:
+  - monk1
+  - monk2
+  - monk3
+  basis: Conservative grouping by named benchmark/generator family; upstream source
+    descriptions are incomplete. Shared rows are not established.  MONKS benchmark
+    family.
+- origin_group: pmlb_musk
+  members:
+  - clean1
+  - clean2
+  basis: Conservative grouping by named benchmark/generator family; upstream source
+    descriptions are incomplete. Shared rows are not established.  Musk clean1/clean2
+    molecule/conformation collection.
+- origin_group: pmlb_led
+  members:
+  - led7
+  - led24
+  basis: Conservative grouping by named benchmark/generator family; upstream source
+    descriptions are incomplete. Shared rows are not established.  LED generator and
+    noise-feature variant.
+- origin_group: pmlb_parity
+  members:
+  - parity5
+  - parity5+5
+  basis: Conservative grouping by named benchmark/generator family; upstream source
+    descriptions are incomplete. Shared rows are not established.  parity rule and
+    extra-feature variant.
+- origin_group: pmlb_wine_quality
+  members:
+  - wine_quality_red
+  - wine_quality_white
+  basis: 'PMLB metadata sources: red/white views of the wine-quality collection.'
+- origin_group: pmlb_thyroid_collection
+  members:
+  - allbp
+  - allhyper
+  - allhypo
+  - allrep
+  - dis
+  - hypothyroid
+  - ann_thyroid
+  - new_thyroid
+  basis: Conservative grouping by named benchmark/generator family; upstream source
+    descriptions are incomplete. Shared rows are not established. Conservative grouping
+    of related UCI thyroid-collection tasks, not an assertion of identical cohorts.
+- origin_group: pmlb_analcatdata_cyyoung
+  members:
+  - analcatdata_cyyoung8092
+  - analcatdata_cyyoung9302
+  basis: Conservative grouping by named benchmark/generator family; upstream source
+    descriptions are incomplete. Shared rows are not established.  Cy Young periods
+    in the same baseball series.
+- origin_group: pmlb_analcatdata_boxing
+  members:
+  - analcatdata_boxing1
+  - analcatdata_boxing2
+  basis: Conservative grouping by named benchmark/generator family; upstream source
+    descriptions are incomplete. Shared rows are not established.  related boxing
+    tables.
+- origin_group: pmlb_gametes
+  members:
+  - GAMETES_Epistasis_2_Way_1000atts_0.4H_EDM_1_EDM_1_1
+  - GAMETES_Epistasis_2_Way_20atts_0.1H_EDM_1_1
+  - GAMETES_Epistasis_2_Way_20atts_0.4H_EDM_1_1
+  - GAMETES_Epistasis_3_Way_20atts_0.2H_EDM_1_1
+  - GAMETES_Heterogeneity_20atts_1600_Het_0.4_0.2_50_EDM_2_001
+  - GAMETES_Heterogeneity_20atts_1600_Het_0.4_0.2_75_EDM_2_001
+  basis: Conservative grouping by named benchmark/generator family; upstream source
+    descriptions are incomplete. Shared rows are not established. Conservative grouping
+    of related GAMETES simulation tasks from the same generator family.
+diagnostic_bins:
+  rows:
+  - 1000
+  - 10000
+  features:
+  - 20
+  - 100
+  imbalance_ratio:
+  - 3
+  - 10

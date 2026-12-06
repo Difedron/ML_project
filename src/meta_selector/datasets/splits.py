@@ -8,6 +8,21 @@ from meta_selector.artifacts import (atomic_json, config_hash, dataset_fingerpri
                                      research_config, research_paths)
 
 
+def build_split_indices(y, protocol):
+    """Pure form of the existing two-stage stratification; never writes a manifest."""
+    test, validation = float(protocol["test_fraction"]), float(protocol["validation_fraction"])
+    if test <= 0 or validation <= 0 or test + validation >= 1:
+        raise ValueError("Split fractions must be positive and sum to less than 1")
+    if y.isna().any():
+        raise ValueError("Cannot stratify missing target labels; raw rows were not removed")
+    train_val, held_test = train_test_split(np.arange(len(y)), test_size=test, stratify=y,
+                                          random_state=protocol["random_seed"])
+    train, val = train_test_split(train_val, test_size=validation / (1 - test),
+                                 stratify=y.iloc[train_val], random_state=protocol["random_seed"] + 1)
+    return {"train": sorted(train.tolist()), "validation": sorted(val.tolist()),
+            "test": sorted(held_test.tolist())}
+
+
 def make_split(dataset, *, root=None, split_id="holdout_0", protocol=None):
     if not split_id or not all(c.isalnum() or c in "_-" for c in split_id):
         raise ValueError("Unsafe split ID")
@@ -25,16 +40,10 @@ def make_split(dataset, *, root=None, split_id="holdout_0", protocol=None):
         if manifest["dataset_fingerprint"] != fingerprint or manifest["protocol"] != protocol:
             raise ValueError("Existing split differs from dataset/protocol; choose a new split_id")
     else:
-        indices = np.arange(len(dataset.y))
-        train_val, held_test = train_test_split(indices, test_size=test, stratify=dataset.y,
-                                                random_state=protocol["random_seed"])
-        train, val = train_test_split(train_val, test_size=validation / (1 - test),
-                                     stratify=dataset.y.iloc[train_val], random_state=protocol["random_seed"] + 1)
         manifest = dict(schema_version=1, fingerprint_version=2, dataset_source="local", dataset_id=dataset.dataset_id,
                         split_id=split_id, dataset_fingerprint=fingerprint, protocol=protocol,
                         protocol_hash=config_hash(protocol), environment=environment(),
-                        indices={"train": sorted(train.tolist()), "validation": sorted(val.tolist()),
-                                 "test": sorted(held_test.tolist())})
+                        indices=build_split_indices(dataset.y, protocol))
         check_manifest(manifest, dataset)
         atomic_json(path, manifest)
     check_manifest(manifest, dataset)
