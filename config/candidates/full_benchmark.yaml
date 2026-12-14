@@ -1,0 +1,16 @@
+schema_version: 1
+registry_protocol_id: 2330d347b8aa1b610575d3430cd5ca4d7f484d291972ff1ca342df75cbd2c2d2
+max_parallel_workers: 1
+candidate_timeout_seconds: 1800
+sample_interval_seconds: 2
+max_worker_ram_fraction: 0.55
+minimum_system_available_bytes: 1073741824
+low_memory_consecutive_samples: 3
+terminate_grace_seconds: 5
+minimum_free_disk_bytes: 10737418240
+device_policy: auto_preflight_then_lock_each_family_without_fallback
+resource_probe_datasets:
+  - pmlb_iris
+  - pmlb_adult
+  - pmlb_gametes_epistasis_2_way_1000atts_0_4h_edm_1_edm_1_1
+  - pmlb_sleep

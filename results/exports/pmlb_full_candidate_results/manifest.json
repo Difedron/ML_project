@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "registry_protocol_id": "2330d347b8aa1b610575d3430cd5ca4d7f484d291972ff1ca342df75cbd2c2d2",
+  "candidate_protocol_id": "3a66df6137c13855409a419a8b296fba6846147836cdb1bcac1189bc19da18d1",
+  "join_keys": [
+    "dataset_id",
+    "split_id",
+    "seed"
+  ],
+  "expected_datasets": 119,
+  "expected_candidate_runs": 476,
+  "expected_trials": 2975,
+  "status": "PARTIAL",
+  "files": {
+    "README.md": "c51517412f83f6121bd84dae695ee8ae48101d469f8d6536a098af7132739d19",
+    "candidate_results.parquet": "aa12af9423f87027b35247905c8dbffb60268f1e00ff14ae6f81e80913be06b6",
+    "execution_driver_20261212.py": "e07664f0dcd9f315f0a2eb42b4fa6ea8874a5e5fb963cbcbe95ba7167a5fd2ac",
+    "priortune_validation_trials.parquet": "6cc1f84e497ccab89cf296ee683a75c287ff53ebf9a89f9aad36332702bbcdc6",
+    "protocol.json": "31dc9443f57878013b625da3e556b3ee32082f45a65b323c0d6d624ced4bfe6c"
+  },
+  "execution_state": "completed_all_slots",
+  "successful_candidates": 441,
+  "failed_candidates": 35,
+  "missing_candidates": 0,
+  "successful_trials": 2956,
+  "failed_trials": 0,
+  "missing_trials": 19,
+  "execution_driver_sha256": "e07664f0dcd9f315f0a2eb42b4fa6ea8874a5e5fb963cbcbe95ba7167a5fd2ac"
+}
